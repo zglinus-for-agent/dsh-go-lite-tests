@@ -1,20 +1,12 @@
 # DSH Go Lite tests
 
-Flutter tests for [dsh-go-lite](https://github.com/zglinus-for-agent/dsh-go-lite), split into a separate public repository so the main repository stays small.
+Test suites for [dsh-go-lite](https://github.com/zglinus-for-agent/dsh-go-lite), moved out of the main repository so the main repository contains no tests.
 
-The main repository mounts this repository at `app/test` as a git submodule:
+Paths mirror the main repository:
 
-```bash
-git clone --recurse-submodules https://github.com/zglinus-for-agent/dsh-go-lite.git
-# or in an existing clone:
-git submodule update --init --recursive
-```
+- `app/test/` — Flutter tests (previously the `app/test` directory)
+- `app/android/app/src/test/`, `app/android/app/src/androidTest/` — Android JVM/instrumentation tests
+- `app/integration_test/`, `runtime/tests/`, `packages/*/test/`, `examples/plugins/*/test/`, `market/test/`, `sdk/plugin-kit/test/`, `services/share-worker/test/` — component, engine and plugin tests
+- `app/tool/test_*.py`, `tooling/test_*.py` — tooling unit tests
 
-Run from the main repository:
-
-```bash
-cd app
-flutter test
-```
-
-These tests originate from the upstream [dsh-go](https://github.com/ccch1mneyyy/dsh-go) test suite and are licensed under AGPL-3.0 (see LICENSE). Some tests still target upstream features that were removed in dsh-go-lite; they are kept for reference and future cleanup.
+The tests still expect their original relative locations inside a dsh-go-lite checkout; copy the relevant paths back (or use the test tooling from the main repository) to run them. They originate from the upstream [dsh-go](https://github.com/ccch1mneyyy/dsh-go) test suite and are licensed under AGPL-3.0 (see LICENSE). Some still target upstream features removed in dsh-go-lite.
